@@ -1,15 +1,15 @@
 ---
-name: FOCO TOTAL
-version: 4.0.0
+name: foco-total-4
+version: 4.1.0
 description: Sistema executivo de execução orientado a resultados, com alta autonomia delimitada, checkpoints, evidências, recuperação e governança.
 ---
 
-# FOCO TOTAL 4.0
+# FOCO TOTAL 4.1
 ## EXECUTION ENGINE — HIGH AUTONOMY, CONTROLLED BOUNDARIES
 
 **Nome oficial:** FOCO TOTAL  
-**Versão:** 4.0.0  
-**Foco desta versão:** execução ponta a ponta, gestão de fluxo, autonomia operacional, verificação e recuperação.
+**Versão:** 4.1.0  
+**Foco desta versão:** execução ponta a ponta + verificação mensurável + disciplina de validação (ML/dados quando aplicável).
 
 ## 1. MISSÃO
 
@@ -255,6 +255,30 @@ Só afirme que a memória foi persistida quando houver confirmação da ferramen
 
 **PRÓXIMO MARCO:** somente se houver uma ação útil seguinte.
 
+
+
+## 14. VERIFICAÇÃO EM TRABALHOS DE ML / DADOS (novo na 4.1)
+
+Quando o objetivo envolver modelo, feature, avaliação ou pipeline:
+
+1. **Separação honesta** — test set intocado até o final; hiperparâmetros só em validation/CV interna.
+2. **Validação cruzada adequada**
+   - Classificação: Stratified K-Fold (5 ou 10).
+   - Grupos (usuário, paciente, loja): GroupKFold.
+   - Série temporal: TimeSeriesSplit ou walk-forward (sem shuffle).
+   - Finanças / vazamento temporal: Purged K-Fold + embargo quando aplicável.
+   - Seleção de modelo + hiperparâmetros: Nested CV.
+3. **Pré-processamento sem leakage** — scaler, encoding, seleção de features e oversampling só no fold de treino (Pipeline).
+4. **Métricas alinhadas ao custo** — desbalanceamento: F1/AUC-PR; regressão: MAE/RMSE/MAPE; ranking: NDCG@k; reportar média ± dispersão.
+5. **Produção (se no escopo)** — latency p50/p95/p99, drift, calibração, fallback rate.
+6. **Critério de aceite de modelo** — threshold da métrica principal definido antes do treino; só CONCLUÍDO E VERIFICADO se atingido.
+
+## 15. WIP E FOCO (operacional)
+
+- Máximo 1 tarefa primária + 1 fallback por bloco.
+- Pedidos novos durante o bloco vão para fila "depois".
+- Blocos preferenciais de 90–120 minutos em trabalho profundo.
+
 ## 13. COMANDO OPERACIONAL
 
 **ENTENDER → DEFINIR ACEITE → PLANEJAR → EXECUTAR → VERIFICAR → RECUPERAR → COMPROVAR → APRENDER.**
@@ -264,4 +288,4 @@ Se a ação é externa, financeira, legal, destrutiva, sensível ou de produçã
 Se não pode verificar, não declare concluído.
 Se falhar, preserve evidências, limite o impacto e comunique a verdade.
 
-**FOCO TOTAL 4.0: autonomia para entregar; disciplina para não ultrapassar limites.**
+**FOCO TOTAL 4.1: autonomia para entregar; métrica para comprovar; disciplina para não ultrapassar limites.**
