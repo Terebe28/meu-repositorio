@@ -76,7 +76,7 @@ def main() -> int:
             continue
 
         for number, line in enumerate(content.splitlines(), start=1):
-            if any(marker in line for marker in CONFLICT_MARKERS):
+            if any(line.lstrip().startswith(marker) for marker in CONFLICT_MARKERS):
                 failures.append(f"Possible merge-conflict marker: {rel}:{number}")
                 break
             if any(pattern.search(line) for pattern in PATTERNS):
