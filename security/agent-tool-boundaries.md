@@ -1,0 +1,1 @@
+docs: add tier 1 agent and tool boundaries
